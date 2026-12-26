@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%NAME%</title>
+    <meta name="description" content="%HEADLINE%" />
+    <meta property="og:title" content="%NAME%" />
+    <meta property="og:description" content="%HEADLINE%" />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#17191b" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23f2c62e'/%3E%3Cpath d='M4 4h8M4 8h8M4 12h5' stroke='%2317191b' stroke-width='2'/%3E%3C/svg%3E" />
+    <script>
+      try { if (localStorage.getItem("theme") === "light") document.documentElement.dataset.theme = "light"; } catch {}
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="lightbox"></div>
+    <noscript><style>body { height: auto !important; overflow: auto !important; padding: 24px; } p { margin: 12px 0; max-width: 65ch; }</style>%PLAIN%</noscript>
+  </body>
+</html>
