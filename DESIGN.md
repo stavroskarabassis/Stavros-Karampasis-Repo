@@ -5,24 +5,24 @@ One screen, image-led. The work is the biggest thing on the page; one accent mar
 Studied: diwen.dev (one screen, thumbnail rows, number beside the name), aaronprager.dev (dark, flagship first), krishivthakuria.com, elle-liemandt-portfolio.replit.app, theacademysf.com. Nothing is copied from them.
 
 ## Color
-Dark is the default. The toggle is remembered; first visit is always dark.
+Light only.
 
-Palette: `#203c3c`, `#416c69`, `#829a91`, `#d2d5c9`, `#f2f0e7`. Every other value is a mix of these (light `--surface` is the cream mixed with white).
+Palette: `#203c3c`, `#416c69`, `#829a91`, `#d2d5c9`, `#f2f0e7`. Every other value is a mix of these (`--surface` is the cream mixed with white).
 
-| Token | Dark | Light | Role |
-|---|---|---|---|
-| `--bg` | `#203c3c` | `#f2f0e7` | Page |
-| `--surface` | `#284847` | `#faf9f5` | Project tiles, panel |
-| `--well` | `#305452` | `#d2d5c9` | Behind photos, placeholders |
-| `--hover` | `#305452` | `#e7e7dc` | Tile under the pointer |
-| `--line` | `#416c69` | `#b2bdb3` | Dividers (decorative) |
-| `--ink` | `#f2f0e7` | `#203c3c` | Titles, body |
-| `--muted` | `#c2c9be` | `#345957` | Secondary text, status, captions |
-| `--signal` | `#d2d5c9` | `#416c69` | Fill of the active tab and selected page dot |
-| `--on-signal` | `#203c3c` | `#f2f0e7` | Text on `--signal` |
-| `--figure` | `#d2d5c9` | `#416c69` | Measured numbers, links, focus ring |
+| Token | Value | Role |
+|---|---|---|
+| `--bg` | `#f2f0e7` | Page |
+| `--surface` | `#faf9f5` | Project tiles, panel |
+| `--well` | `#d2d5c9` | Behind photos, placeholders |
+| `--hover` | `#e7e7dc` | Tile under the pointer |
+| `--line` | `#b2bdb3` | Dividers (decorative) |
+| `--ink` | `#203c3c` | Titles, body |
+| `--muted` | `#345957` | Secondary text, status, captions |
+| `--signal` | `#416c69` | Fill of the active tab and selected page dot |
+| `--on-signal` | `#f2f0e7` | Text on `--signal` |
+| `--figure` | `#416c69` | Measured numbers, links, focus ring |
 
-Rules: `#829a91` is too close to both backgrounds for text, so it only appears in mixes. Measured numbers are also heavier (620), because their color is calm. Text contrast is at least 4.5:1. Status is always written as a word, never color alone.
+Rules: `#829a91` is too close to the background for text, so it only appears in mixes. Measured numbers are also heavier (620), because their color is calm. Text contrast is at least 4.5:1. Status is always written as a word, never color alone.
 
 ## Typography
 Hanken Grotesk (variable, self-hosted). One family; hierarchy comes from size and weight.
@@ -62,10 +62,10 @@ Every control: at least 40 px high (44 on mobile), 2 px `--figure` focus ring wi
 - **Panel:** photos left, text right. Order: My role, text, numbers, photos, links. Closes with the button, Esc and browser Back; focus returns to the tile.
 - **Pager:** previous, "1 / 3", next. Arrow keys work.
 - **Carousel:** arrows, dots, caption under the photo. Click opens the lightbox.
-- **Link:** `--figure`, underlined on hover. An unfilled [placeholder] is dashed-underlined text, not a link.
+- **Link:** `--figure`, underlined; thicker on hover. An unfilled [placeholder] is dashed-underlined text, not a link.
 
 ## Imagery and icons
-Photos as shot, no filters or tints. 4:3 or wider for project covers. Missing photo: `--well` with its [placeholder] text. Icons: one outline set, 20 px, 1.5 px stroke; only contact, arrows, close and theme.
+Photos as shot, no filters or tints. 4:3 or wider for project covers. Missing photo: `--well` with its [placeholder] text. Icons: one outline set, 20 px, 1.5 px stroke; only contact, arrows and close.
 
 ## Motion
 Content change: 160 ms fade with 6 px slide. Panel: 180 ms. Hover: 120 ms. All `ease-out`. None with `prefers-reduced-motion`.

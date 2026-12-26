@@ -118,21 +118,11 @@ function frame() {
       <div class="portrait">${media(identity.portrait)}</div>
       <h1>${esc(first!)}<br />${esc(rest.join(" "))}</h1>
       <p class="headline">${esc(identity.headline)}</p>
-      <div class="socials">${socials}<button type="button" class="icon" id="theme"></button></div>
+      <div class="socials">${socials}</div>
     </header>
     <nav aria-label="Sections"><div class="tabs" role="tablist" aria-label="Sections">${TABS.map((t) =>
       `<a role="tab" id="tab-${t.id}" href="#${t.id}" aria-controls="content">${t.label}</a>`).join("")}</div></nav>
     <main id="content" role="tabpanel"><div id="view"></div><div id="panel"></div></main>`;
-  paintTheme();
-}
-
-function paintTheme() {
-  const light = document.documentElement.dataset.theme === "light";
-  const b = $("#theme")!;
-  b.innerHTML = light ? icons.moon : icons.sun;
-  b.title = light ? "Switch to dark mode" : "Switch to light mode";
-  b.setAttribute("aria-label", b.title);
-  $('meta[name="theme-color"]')!.setAttribute("content", light ? "#f2f0e7" : "#203c3c");
 }
 
 /* ---------- Views ---------- */
@@ -397,12 +387,7 @@ document.addEventListener("click", (e) => {
   }
   const b = el.closest<HTMLButtonElement>("button");
   if (!b) return;
-  if (b.id === "theme") {
-    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-    document.documentElement.dataset.theme = next;
-    try { localStorage.setItem("theme", next); } catch { /* private mode */ }
-    paintTheme();
-  } else if (b.dataset.page) turnPage(Number(b.dataset.page));
+  if (b.dataset.page) turnPage(Number(b.dataset.page));
   else if (b.dataset.photo) turnPhoto(b.dataset.photo);
   else if (b.dataset.lightbox) { lightboxReturn = b.dataset.key ?? null; openLightbox(b.dataset.lightbox, Number(b.dataset.index)); }
   else if (b.dataset.move) moveLightbox(Number(b.dataset.move));

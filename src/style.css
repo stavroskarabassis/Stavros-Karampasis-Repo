@@ -1,16 +1,11 @@
 /* Values and roles: DESIGN.md */
 :root {
-  --bg: #203c3c; --surface: #284847; --well: #305452; --hover: #305452; --line: #416c69;
-  --ink: #f2f0e7; --muted: #c2c9be; --signal: #d2d5c9; --on-signal: #203c3c; --figure: #d2d5c9;
+  --bg: #f2f0e7; --surface: #faf9f5; --well: #d2d5c9; --hover: #e7e7dc; --line: #b2bdb3;
+  --ink: #203c3c; --muted: #345957; --signal: #416c69; --on-signal: #f2f0e7; --figure: #416c69;
   --t-stat: 600 32px/32px var(--font); --t-name: 640 28px/30px var(--font); --t-title: 620 24px/28px var(--font);
   --t-tile: 620 19px/23px var(--font); --t-body: 400 16px/25px var(--font); --t-ui: 400 15px/21px var(--font); --t-small: 400 13px/18px var(--font);
   --font: "Hanken Grotesk Variable", system-ui, sans-serif;
   --edge: 40px; --gap: 24px;
-  color-scheme: dark;
-}
-[data-theme="light"] {
-  --bg: #f2f0e7; --surface: #faf9f5; --well: #d2d5c9; --hover: #e7e7dc; --line: #b2bdb3;
-  --ink: #203c3c; --muted: #345957; --signal: #416c69; --on-signal: #f2f0e7; --figure: #416c69;
   color-scheme: light;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -56,8 +51,8 @@ main { position: relative; min-height: 0; }
 .status { font: var(--t-small); color: var(--muted); }
 .numbers { display: flex; flex-wrap: wrap; column-gap: 16px; font: var(--t-small); font-weight: 620; color: var(--figure); }
 .label { font: var(--t-ui); font-weight: 640; }
-.link { color: var(--figure); text-underline-offset: 3px; }
-.link:hover { text-decoration: underline; }
+.link { color: var(--figure); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.link:hover { text-decoration-thickness: 2px; }
 .todo { color: var(--muted); border-bottom: 1px dashed var(--muted); }
 .thumb { position: relative; display: block; width: 100%; height: 100%; min-height: 0; overflow: hidden; background: var(--well); }
 /* Out of the flow, so a photo's own size can never stretch the layout. */
