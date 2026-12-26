@@ -1,25 +1,28 @@
 # DESIGN.md: Workshop
 
-One screen, image-led. The work is the biggest thing on the page; one signal yellow marks where you are and what was measured. No gradients, shadows, rounded cards or decorative icons.
+One screen, image-led. The work is the biggest thing on the page; one accent marks where you are and what was measured. No gradients, shadows, rounded cards or decorative icons.
 
 Studied: diwen.dev (one screen, thumbnail rows, number beside the name), aaronprager.dev (dark, flagship first), krishivthakuria.com, elle-liemandt-portfolio.replit.app, theacademysf.com. Nothing is copied from them.
 
 ## Color
 Dark is the default. The toggle is remembered; first visit is always dark.
 
+Palette: `#203c3c`, `#416c69`, `#829a91`, `#d2d5c9`, `#f2f0e7`. Every other value is a mix of these (light `--surface` is the cream mixed with white).
+
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--bg` | `#17191b` | `#eceeed` | Page |
-| `--surface` | `#202426` | `#ffffff` | Project tiles, panel |
-| `--well` | `#2b3032` | `#d9dddb` | Behind photos, placeholders |
-| `--line` | `#3a4042` | `#c3c9c6` | Dividers (decorative) |
-| `--ink` | `#eceeed` | `#17191b` | Titles, body |
-| `--muted` | `#b9bfbd` | `#4b5350` | Secondary text, status, captions |
-| `--signal` | `#f2c62e` | `#f2c62e` | Fill of the active tab and selected page dot |
-| `--on-signal` | `#17191b` | `#17191b` | Text on `--signal` |
-| `--figure` | `#f2c62e` | `#6b5100` | Measured numbers, links, focus ring |
+| `--bg` | `#203c3c` | `#f2f0e7` | Page |
+| `--surface` | `#284847` | `#faf9f5` | Project tiles, panel |
+| `--well` | `#305452` | `#d2d5c9` | Behind photos, placeholders |
+| `--hover` | `#305452` | `#e7e7dc` | Tile under the pointer |
+| `--line` | `#416c69` | `#b2bdb3` | Dividers (decorative) |
+| `--ink` | `#f2f0e7` | `#203c3c` | Titles, body |
+| `--muted` | `#c2c9be` | `#345957` | Secondary text, status, captions |
+| `--signal` | `#d2d5c9` | `#416c69` | Fill of the active tab and selected page dot |
+| `--on-signal` | `#203c3c` | `#f2f0e7` | Text on `--signal` |
+| `--figure` | `#d2d5c9` | `#416c69` | Measured numbers, links, focus ring |
 
-Rules: yellow is never body text or decoration. In light mode it is only a fill, because yellow text on white is unreadable. Text contrast is at least 4.5:1. Status is always written as a word, never color alone.
+Rules: `#829a91` is too close to both backgrounds for text, so it only appears in mixes. Measured numbers are also heavier (620), because their color is calm. Text contrast is at least 4.5:1. Status is always written as a word, never color alone.
 
 ## Typography
 Hanken Grotesk (variable, self-hosted). One family; hierarchy comes from size and weight.

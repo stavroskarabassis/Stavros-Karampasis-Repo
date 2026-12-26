@@ -132,7 +132,7 @@ function paintTheme() {
   b.innerHTML = light ? icons.moon : icons.sun;
   b.title = light ? "Switch to dark mode" : "Switch to light mode";
   b.setAttribute("aria-label", b.title);
-  $('meta[name="theme-color"]')!.setAttribute("content", light ? "#eceeed" : "#17191b");
+  $('meta[name="theme-color"]')!.setAttribute("content", light ? "#f2f0e7" : "#203c3c");
 }
 
 /* ---------- Views ---------- */
