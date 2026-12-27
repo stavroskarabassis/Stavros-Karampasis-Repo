@@ -3,9 +3,10 @@
 //
 // Photos: `image` is a file name WITHOUT its extension. Put the file in public/images/
 // (eye-diagram.jpg, eye-diagram.png, eye-bench-video.mp4 ...) and it appears. See IMAGES.md.
+// Add `whole: true` to a wide photo to show all of it in the project panel instead of cropping.
 // Links: replace a [placeholder] `url` with a real address and it becomes clickable.
 
-export type Photo = { image: string; placeholder: string; caption: string; title?: string };
+export type Photo = { image: string; placeholder: string; caption: string; title?: string; whole?: boolean };
 export type Link = { label: string; url: string };
 export type Project = {
   id: string; name: string; oneLiner?: string; status: string; role?: string;
@@ -86,7 +87,7 @@ export const flagship: Project[] = [
     ],
     numbers: ["🥉 global final"],
     photos: [
-      { image: "cupexs-medal", placeholder: "[competition/medal photo]", caption: "[Add caption]" },
+      { image: "cupexs-medal", placeholder: "[competition/medal photo]", caption: "The team with medals and certificates.", whole: true },
       { image: "cupexs-timing-chart", placeholder: "[drag-race timing chart]", caption: "[Add caption]" },
       { image: "cupexs-clip", placeholder: "[clip if it exists]", caption: "[Add caption]" },
     ],
@@ -103,7 +104,11 @@ export const selected: Project[] = [
       "Team lead. Built the frame from scratch, assembled the ROV, won the Odesious Award.",
     ],
     numbers: [],
-    photos: [{ image: "seaperch-build", placeholder: "[SeaPerch build]", caption: "[Add caption]" }],
+    photos: [
+      { image: "seaperch-build", placeholder: "[SeaPerch build]", caption: "The ROV frame on the workbench." },
+      { image: "seaperch-control-box", placeholder: "[control box]", caption: "The control electronics, housed in a cardboard box." },
+      { image: "seaperch-pool", placeholder: "[pool test]", caption: "In the water at MIT Sea Grant." },
+    ],
     links: [],
   },
   {
@@ -114,7 +119,7 @@ export const selected: Project[] = [
       "Founding member and responsible for SolidWorks CAD, the CNC production of the model and bringing in sponsors",
     ],
     numbers: [],
-    photos: [{ image: "stem-racing", placeholder: "[Add photo]", caption: "[Add caption]" }],
+    photos: [{ image: "stem-racing", placeholder: "[Add photo]", caption: "Two cars at the start of the track." }],
     links: [],
   },
   {
@@ -125,7 +130,7 @@ export const selected: Project[] = [
       "Co-captain. Presented and defended our positions in front of researchers from 7 countries. Highest score on my team, 5th across the Greek mission.",
     ],
     numbers: [],
-    photos: [{ image: "iynt", placeholder: "[Add photo]", caption: "[Add caption]" }],
+    photos: [{ image: "iynt", placeholder: "[Add photo]", caption: "Certificate from the 7th Young Naturalists' League and medal from the 7th Hellenic Young Naturalists' Tournament, 2026." }],
     links: [],
   },
 ];
@@ -139,7 +144,14 @@ const galleryItem = (n: number): Photo => ({
 // To fill one in, replace e.g. galleryItem(1) with:
 // { image: "gallery-1", placeholder: "", title: "Your title", caption: "Your description" }
 export const gallery: Photo[] = [
-  galleryItem(1), galleryItem(2), galleryItem(3), galleryItem(4), galleryItem(5), galleryItem(6),
+  {
+    image: "gallery-1", placeholder: "", title: "How much of each result is signal?",
+    caption: "Talk on estimating compact binary merger parameters from gravitational wave data. Thessaloniki City Hall, 26 August 2026.",
+  },
+  { image: "gallery-2", placeholder: "", title: "Under the microscope", caption: "The view through the eyepiece, and a pencil drawing of the same view." },
+  { image: "gallery-3", placeholder: "", title: "MIT campus", caption: "Cambridge, Massachusetts." },
+  { image: "gallery-4", placeholder: "", title: "Choir and orchestra", caption: "[Add your role, the place and the date]" },
+  galleryItem(5), galleryItem(6),
 ];
 
 export const now = [
@@ -184,8 +196,8 @@ export const about: Section[] = [
     ],
     photos: [
       { image: "about-portrait", placeholder: "[portrait]", caption: "" },
-      { image: "about-workshop", placeholder: "[workshop]", caption: "" },
-      { image: "about-race-day", placeholder: "[race day]", caption: "" },
+      { image: "seaperch-control-box", placeholder: "[workshop]", caption: "" },
+      { image: "stem-racing", placeholder: "[race day]", caption: "" },
     ],
   },
   {

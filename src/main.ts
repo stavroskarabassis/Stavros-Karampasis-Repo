@@ -194,7 +194,7 @@ function paintCarousel() {
   const n = p.photos.length;
   const item = p.photos[photo]!;
   const focused = (document.activeElement as HTMLElement | null)?.dataset.photo;
-  box.innerHTML = `<button type="button" class="thumb" data-lightbox="${p.id}" data-index="${photo}" data-key="photo" aria-label="Enlarge photo ${photo + 1} of ${n}">${media(item)}</button>
+  box.innerHTML = `<button type="button" class="thumb" data-lightbox="${p.id}" data-index="${photo}" data-key="photo"${item.whole ? " data-whole" : ""} aria-label="Enlarge photo ${photo + 1} of ${n}">${media(item)}</button>
     <div class="caption"><span aria-live="polite">${esc(item.caption)}</span>${n > 1 ? `<span class="dots">
       <button type="button" data-photo="prev" aria-label="Previous photo">${icons.left}</button>
       ${p.photos.map((_, i) => `<button type="button" class="dot" data-photo="${i}" aria-label="Photo ${i + 1} of ${n}"${i === photo ? ' aria-current="true"' : ""}></button>`).join("")}

@@ -147,6 +147,7 @@ figcaption { font: var(--t-small); color: var(--muted); }
 article .flow { max-width: none; }
 .foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; }
 .links { display: flex; flex-wrap: wrap; gap: 4px 16px; font: var(--t-ui); }
+.carousel [data-whole] img { object-fit: contain; }
 .carousel { grid-area: photo; display: grid; grid-template-rows: minmax(0, 1fr) auto; min-height: 0; padding-top: 8px; }
 .caption { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 40px; font: var(--t-small); color: var(--muted); }
 .dots { display: flex; color: var(--ink); margin-right: -10px; }
