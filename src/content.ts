@@ -179,7 +179,7 @@ export const about: Section[] = [
     ],
     photos: [{
       image: "team-collage", placeholder: "[team photo/collage]",
-      caption: "The CupExS team with medals, a Young Scientists League certificate, the slot-car starting line, SolidWorks CAD on a laptop, a build session, a talk on how much of each result is signal, and a 3D-printed part being assembled.",
+      caption: "The CupExS team with medals, a Young Naturalists' League certificate, the STEM Racing starting line, SolidWorks CAD on a laptop, a build session, a talk on how much of each result is signal, and a 3D-printed part being assembled.",
     }],
   },
   {
