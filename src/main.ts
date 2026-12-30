@@ -165,7 +165,7 @@ const contactHtml = () => `<ul class="contact">${contact.map((c) =>
   `<li><span class="k">${c.label}</span><span class="v">${linkOrPlaceholder(c.url, c.text)}${c.note ? ` <span class="note">${esc(c.note)}</span>` : ""}</span></li>`).join("")}</ul>`;
 
 const strip = (s: Section) => s.photos?.length
-  ? `<div class="strip n${s.photos.length}">${s.photos.map((p, i) => `<figure><button type="button" class="thumb" data-lightbox="${s.id}" data-index="${i}" data-key="${s.id}-${i}" aria-label="Open photo: ${esc(p.placeholder)}">${media(p)}</button>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`
+  ? `<div class="strip n${s.photos.length}">${s.photos.map((p, i) => `<figure><button type="button" class="thumb"${p.whole ? " data-whole" : ""} data-lightbox="${s.id}" data-index="${i}" data-key="${s.id}-${i}" aria-label="Open photo: ${esc(p.placeholder)}">${media(p)}</button>${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`
   : "";
 
 function readingHtml(sections: Section[], label: string) {

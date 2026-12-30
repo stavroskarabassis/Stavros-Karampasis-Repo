@@ -24,7 +24,7 @@
 | `iynt` ✓ | Πιστοποιητικό και μετάλλιο | Selected |
 | `gallery-1` έως `gallery-4` ✓ | Ομιλία, μικροσκόπιο, MIT, χορωδία και ορχήστρα | Work, Gallery |
 | `gallery-5`, `gallery-6` | Δύο ακόμα φωτογραφίες | Work, Gallery |
-| `team-collage` | Ομαδική φωτογραφία ή κολάζ (κατακόρυφο κάδρο) | About, Who I am |
+| `team-collage` ✓ | Κολάζ: ομάδα, ομιλία, εκκίνηση, πάγκος, πιστοποιητικό | About, Who I am |
 | `about-portrait` | Πορτρέτο | About, The person behind |
 
 Λεζάντες, τίτλοι και περιγραφές γράφονται στο `src/content.ts` (`caption`, `title`). Αν δεν υπάρχει κλιπ από το CupExS, σβήσε τη γραμμή `cupexs-clip`.

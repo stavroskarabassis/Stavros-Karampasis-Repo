@@ -3,7 +3,7 @@
 //
 // Photos: `image` is a file name WITHOUT its extension. Put the file in public/images/
 // (eye-diagram.jpg, eye-diagram.png, eye-bench-video.mp4 ...) and it appears. See IMAGES.md.
-// Add `whole: true` to a wide photo to show all of it in the project panel instead of cropping.
+// Add `whole: true` to a wide photo to show all of it in the project panel (or beside the About text) instead of cropping.
 // Links: replace a [placeholder] `url` with a real address and it becomes clickable.
 
 export type Photo = { image: string; placeholder: string; caption: string; title?: string; whole?: boolean };
@@ -150,7 +150,7 @@ export const gallery: Photo[] = [
   },
   { image: "gallery-2", placeholder: "", title: "Under the microscope", caption: "The view through the eyepiece, and a pencil drawing of the same view." },
   { image: "gallery-3", placeholder: "", title: "MIT campus", caption: "Cambridge, Massachusetts." },
-  { image: "gallery-4", placeholder: "", title: "Choir and orchestra", caption: "[Add your role, the place and the date]" },
+  { image: "gallery-4", placeholder: "", title: "Choir and orchestra", caption: "I play classical guitar in the orchestra." },
   galleryItem(5), galleryItem(6),
 ];
 
@@ -178,8 +178,8 @@ export const about: Section[] = [
       "I am usually the youngest person in the room. I have stopped bringing it up.",
     ],
     photos: [{
-      image: "team-collage", placeholder: "[team photo/collage]",
-      caption: "The CupExS team with medals, a Young Naturalists' League certificate, the STEM Racing starting line, SolidWorks CAD on a laptop, a build session, a talk on how much of each result is signal, and a 3D-printed part being assembled.",
+      image: "team-collage", placeholder: "[team photo/collage]", whole: true,
+      caption: "The CupExS team with medals, a Young Naturalists' League certificate, the STEM Racing starting line, a build session, and a talk on how much of each result is signal.",
     }],
   },
   {
