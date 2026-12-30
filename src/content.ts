@@ -18,7 +18,7 @@ export type Section = {
 
 export const identity = {
   name: "Stavros Karampasis",
-  headline: "I build things that have to survive contact with the real world: a prosthetic eye that turns with the healthy one, a research nonprofit running in 5 countries, and a race car I tuned with a stopwatch instead of a spreadsheet.",
+  headline: "I build things that have to survive contact with the real world: a prosthetic eye designed to turn with the healthy one, a research nonprofit running in 5 countries, and a race car I tuned with a stopwatch instead of a spreadsheet.",
   portrait: { image: "portrait", placeholder: "[portrait]", caption: "Stavros Karampasis" } as Photo,
 };
 
@@ -30,7 +30,7 @@ export const contact = [
 ];
 
 export const keyNumbers = [
-  { value: "250 ms", text: "How fast the prosthetic eye catches up to the real one once the gaze settles.", project: "prosthetic-eye" },
+  { value: "250 ms", text: "Design target: how fast the prosthetic eye catches up to the real one once the gaze settles.", project: "prosthetic-eye" },
   { value: "31", text: "Papers Inkroads published in its first month, from drafts people were sitting on.", project: "inkroads" },
   { value: "🥉", text: "World bronze at CupExS, gear ratio chosen on the strip instead of on paper.", project: "cupexs" },
 ];
@@ -39,22 +39,21 @@ export const flagship: Project[] = [
   {
     id: "prosthetic-eye",
     name: "Prosthetic eye system",
-    oneLiner: "Built glasses that make a prosthetic eye move with the real one, without surgery.",
-    status: "Prototype (bench)",
-    role: "Sole builder. Mine end to end: the optics, the four coils, the control loop, and the choice not to chase the fast flicks.",
+    oneLiner: "Designing glasses that make a prosthetic eye move with the real one, without surgery.",
+    status: "In design (CAD)",
+    role: "Sole designer. Mine end to end: the optics, the four coils, the control loop, and the choice not to chase the fast flicks.",
     text: [
       "A prosthetic eye is a fixed object. The muscles that would move it are usually gone, so it stares roughly straight while the healthy eye tracks, and that mismatch is the thing people register when they look at you. The existing answers are surgical, pegs or implants coupled to the socket, which carry infection risk and still move poorly. I kept landing on a different framing: the eye does not need to see, and it does not need to be driven from inside. It only needs to point the same way as the other one, and that is solvable from outside the socket without opening anything. That reframing is the project.",
-      "I built the whole system. A monochrome infrared camera at the left edge of the glasses finds the pupil of the healthy eye and estimates its gaze angle. An ESP32-S3 mirrors that angle to the other side. Four coils set into the rim around the prosthetic, working with four permanent magnets at its corners, create a magnetic field whose direction I can steer, and a magnet sealed into the back of the prosthetic follows that field like a compass needle. The eye itself stays a plain copy of the existing one with a single magnet added: no battery, no wires, no electronics in the socket.",
-      "The decision I spent longest on was what the system should refuse to do. The eye makes fast flicks several times a second, and chasing them means visibly missing them, which looks worse than stillness. The target here is social, not optical, so it ignores those flicks, waits for the gaze to hold, and brings the prosthetic to the same angle in about 250 ms. I also built it to be worn, not demonstrated: custom boards in the arms, arm-shaped batteries, magnetic charging, around 68 grams, almost no coil draw looking straight ahead and under 125 mW at the extreme angles, with room for a prescription lens over the good eye.",
-      "It now runs on a bench against a phantom eye, reaching the right angle inside that 250 ms window. The remaining limits are not software. A magnet worn in a live socket needs an ocularist to make the prosthetic and an ophthalmologist to agree it is safe, and the permanent magnet it relies on rules out an MRI for the wearer. I keep both in the description, because the version that hides them is a worse project, not a better pitch.",
+      "I designed the whole system, and so far it exists in CAD. A monochrome infrared camera at the left edge of the glasses finds the pupil of the healthy eye and estimates its gaze angle. An ESP32-S3 mirrors that angle to the other side. Four coils set into the rim around the prosthetic, working with four permanent magnets at its corners, create a magnetic field whose direction I can steer, and a magnet sealed into the back of the prosthetic follows that field like a compass needle. The eye itself stays a plain copy of the existing one with a single magnet added: no battery, no wires, no electronics in the socket.",
+      "The decision I spent longest on was what the system should refuse to do. The eye makes fast flicks several times a second, and chasing them means visibly missing them, which looks worse than stillness. The target here is social, not optical, so it is designed to ignore those flicks, wait for the gaze to hold, and bring the prosthetic to the same angle in about 250 ms. I am also designing it to be worn, not demonstrated: custom boards in the arms, arm-shaped batteries, magnetic charging, a target of around 68 grams, almost no coil draw looking straight ahead and under 125 mW at the extreme angles, with room for a prescription lens over the good eye.",
+      "There is no working prototype yet. The next step is a bench test against a phantom eye, to see whether it reaches the right angle inside that 250 ms window. The limits after that are not software. A magnet worn in a live socket needs an ocularist to make the prosthetic and an ophthalmologist to agree it is safe, and the permanent magnet it relies on rules out an MRI for the wearer. I keep both in the description, because the version that hides them is a worse project, not a better pitch.",
     ],
-    numbers: ["~250 ms to match after settling", "68 g", "0 electronics in the socket"],
+    numbers: ["Target: ~250 ms to match after settling", "Target: 68 g", "0 electronics in the socket"],
     photos: [
-      { image: "eye-bench-video", placeholder: "[bench video with phantom]", caption: "[Add caption]" },
+      { image: "eye-frame-cad", placeholder: "[CAD render of frame with coils]", caption: "[Add caption]" },
       { image: "eye-diagram", placeholder: "[diagram camera → ESP32-S3 → coils → magnet]", caption: "[Add caption]" },
-      { image: "eye-frame-cad", placeholder: "[CAD render/photo of frame with coils]", caption: "[Add caption]" },
     ],
-    links: [{ label: "one-page build log", url: "[one-page build log]" }],
+    links: [],
   },
   {
     id: "inkroads",
@@ -156,7 +155,7 @@ export const gallery: Photo[] = [
 
 export const now = [
   {
-    project: "prosthetic-eye", name: "Prosthetic eye", status: "Prototype (bench)",
+    project: "prosthetic-eye", name: "Prosthetic eye", status: "In design (CAD)",
     text: "CAD designing, modeling, purchasing components, applying for grants and organizing the production procedure",
     next: "[first ocularist / ophthalmologist conversation]", updated: "[date]",
   },
@@ -172,7 +171,7 @@ export const about: Section[] = [
     id: "who-i-am", tab: "Who I am", title: "Who I am",
     text: [
       "When our CupExS team had the gear ratio the math preferred, I asked to test it anyway, then the two ratios beside it, down a strip, with a stopwatch. The formula was not wrong. The track was. We won a world bronze.",
-      "The prosthetic eye is the project I started because I face the problem myself. Glasses carry a monochrome infrared camera that reads the healthy eye. An ESP32-S3 mirrors its angle, and four coils in the rim steer a magnet sealed inside the prosthetic. No battery, wires, or electronics in the socket. The eye flicks too fast to follow, so I built it to wait. It moves once the gaze settles, in about 250 ms. It works on a bench against a phantom eye, at 68 grams and under 125 mW.",
+      "The prosthetic eye is the project I started because I face the problem myself. Glasses carry a monochrome infrared camera that reads the healthy eye. An ESP32-S3 mirrors its angle, and four coils in the rim steer a magnet sealed inside the prosthetic. No battery, wires, or electronics in the socket. The eye flicks too fast to follow, so I designed it to wait. The targets are to match the gaze about 250 ms after it settles, at 68 grams and under 125 mW. Today it exists in CAD. A bench prototype comes next.",
       "I founded Inkroads because young researchers were sitting on finished papers. In its first month, it published 31 of them. I recruited all 24 ambassadors across 5 countries, mostly through cold messages, and I still write most of them myself.",
       "At MIT Summer Engineering Program, I led a team that built a SeaPerch ROV from the frame up and won the Odesious Award. At IYNT, I defended positions in front of researchers from seven countries and scored highest on my team.",
       "I am usually the youngest person in the room. I have stopped bringing it up.",
@@ -186,7 +185,7 @@ export const about: Section[] = [
     id: "person-behind", tab: "The person behind", title: "The person behind",
     text: [
       "Most of Inkroads was messages that went unanswered. I wrote to one person, waited, then wrote to the next. Twenty-four people eventually said yes, across 5 countries. I know their names. The 31 papers we published in the first month had mostly been sitting still before anyone answered.",
-      "The eye is a different kind of stuck. It works on a bench, but the next step is not mine. A magnet worn in a real socket needs an ocularist and an ophthalmologist to agree it is safe, and it means whoever wears it cannot have an MRI. I can keep improving the prototype, but I cannot decide it is safe on a person. Sitting with that, instead of rushing it, has been its own thing to learn.",
+      "The eye is a different kind of stuck. It exists only in CAD so far, and even a working prototype would not settle the hardest part. A magnet worn in a real socket needs an ocularist and an ophthalmologist to agree it is safe, and it means whoever wears it cannot have an MRI. I can keep improving the design, but I cannot decide it is safe on a person. Sitting with that, instead of rushing it, has been its own thing to learn.",
       "People often decide how seriously to take me before I have said anything. The journals did it to Inkroads. A room of older researchers did it at IYNT, until I started answering the questions. At STEM Racing, I was a founding member doing SolidWorks CAD and CNC work while also bringing in sponsors, and the work spoke before I could.",
       "When I am new to something, other people move faster at first. They look good early. Then many of them stop. I keep working at the pace the problem allows, and later I am the one still there.",
     ],
@@ -214,23 +213,23 @@ export const why: Section[] = [
     id: "why-join", tab: "Why I want to join",
     title: "Why I want to join The Academy and what I want to achieve",
     text: [
-      "I built a prosthetic eye system that works on a bench. A camera on glasses reads the healthy eye, an ESP32-S3 mirrors its angle, and coils steer a magnet inside the prosthetic. It follows a settled gaze in about 250 ms, weighs 68 grams, and uses under 125 mW. What it cannot do from Greece is become safe enough for a person. That requires an ocularist and an ophthalmologist, plus the kind of introductions that are ordinary in San Francisco and rare where I live.",
-      "At The Academy, I would use that year to move the eye past the bench: find the right clinical people, test the design against their concerns, and build the version they would actually approve. I would also want access to better equipment and people who will test my results and tell me where I am wrong.",
+      "I designed a prosthetic eye system that exists in CAD today. A camera on glasses reads the healthy eye, an ESP32-S3 mirrors its angle, and coils steer a magnet inside the prosthetic. The targets are to follow a settled gaze in about 250 ms, weigh 68 grams, and use under 125 mW. What it cannot do from Greece is become safe enough for a person. That requires an ocularist and an ophthalmologist, plus the kind of introductions that are ordinary in San Francisco and rare where I live.",
+      "At The Academy, I would use that year to take the eye from CAD to a working prototype and past the bench: build it, find the right clinical people, test the design against their concerns, and build the version they would actually approve. I would also want access to better equipment and people who will test my results and tell me where I am wrong.",
       "Inkroads is the second reason. It published 31 papers in its first month and runs across 5 countries, but it runs because I push it daily. I recruited all 24 ambassadors myself and still write most of them. I need to learn how to hand parts of it off without it slowing down.",
-      "I did the building. Now both projects depend on people, tools, and judgment I do not have alone. The Academy puts those in one place, and I would use them on the two things I have already started.",
+      "I did the part I could do alone. Now both projects depend on people, tools, and judgment I do not have alone. The Academy puts those in one place, and I would use them on the two things I have already started.",
     ],
   },
   {
     id: "why-me", tab: "Why me?", title: "Why me?",
     text: [
-      "Most of what reaches you is one strong thing done well: a builder, or someone who grew an audience. What I would ask you to notice is that the same person did all of mine. I wound the copper coils for the prosthetic eye, wrote the loop that reads the healthy eye, and also wrote the sentence in its description that admits it blocks an MRI. I sent the first cold message for Inkroads and the hundredth, and I know the names of the 24 strangers who turned into a team across 5 countries. At CupExS I was the one who would not let us submit the gear ratio the formula liked until we had run it down the strip ourselves.",
+      "Most of what reaches you is one strong thing done well: a builder, or someone who grew an audience. What I would ask you to notice is that the same person did all of mine. I drew the prosthetic eye system in CAD, set its design targets, and also wrote the sentence in its description that admits it blocks an MRI. I sent the first cold message for Inkroads and the hundredth, and I know the names of the 24 strangers who turned into a team across 5 countries. At CupExS I was the one who would not let us submit the gear ratio the formula liked until we had run it down the strip ourselves.",
       "Building something, explaining it, and convincing people to join are usually three different people's jobs. Starting from nothing collapses them into one week, often one afternoon, and I have been doing that since before anyone asked me to. What I would bring into a room of people doing the same thing is that habit of carrying a thing the whole way, from an idea in my head to a part in my hand to a person who agrees to help.",
     ],
   },
   {
     id: "why-now", tab: "Why now?", title: "Why now?",
     text: [
-      "I am at the point where my two biggest projects have stopped being limited by me and started being limited by where I am. The eye does what I designed it to do on a bench against a fake eye. The next step is no longer engineering I can do alone in Greece. It is an ocularist and an ophthalmologist willing to put it near a real socket, plus the kind of introduction that is ordinary in San Francisco and rare where I live. Inkroads runs because I push it every morning, and what it needs now is for me to learn to hand it off before it breaks, which you learn standing next to people who have already scaled something.",
+      "I am at the point where my two biggest projects are starting to be limited less by me and more by where I am. The eye is designed in CAD, and the next step is a prototype on a bench against a fake eye. The step after that is not engineering I can do alone in Greece. It is an ocularist and an ophthalmologist willing to put it near a real socket, plus the kind of introduction that is ordinary in San Francisco and rare where I live. Inkroads runs because I push it every morning, and what it needs now is for me to learn to hand it off before it breaks, which you learn standing next to people who have already scaled something.",
       "I could spend the next year doing both from my room and make slow progress. I could also take the normal path and defer all of it for a degree. Either one spends the year I can most afford to bet on the work itself. This is the moment the work is real enough to be worth betting on, and still small enough that the right room would change where it ends up.",
     ],
   },
