@@ -12,7 +12,7 @@
 | `eye-bench-video.mp4` | Το μάτι στον πάγκο να ακολουθεί το phantom | Work (εξώφυλλο), Now, panel 1/3 |
 | `eye-diagram` | Κάμερα → ESP32-S3 → πηνία → μαγνήτης | Prosthetic eye, 2/3 |
 | `eye-frame-cad` | CAD render ή φωτογραφία σκελετού με τα πηνία | Prosthetic eye, 3/3 |
-| `inkroads-map` | Χάρτης των 11 χωρών | Work (εξώφυλλο), Now, panel 1/2 |
+| `inkroads-map` ✓ | Χάρτης: 5 χώρες, 8 περιοχές | Work (εξώφυλλο), Now, panel 1/2 |
 | `inkroads-papers` | Η σελίδα με τα 31 papers | Inkroads, 2/2 |
 | `cupexs-medal` ✓ | Διαγωνισμός ή μετάλλιο | Work (εξώφυλλο), panel 1/3 |
 | `cupexs-timing-chart` | Διάγραμμα χρόνων από το drag race | CupExS, 2/3 |

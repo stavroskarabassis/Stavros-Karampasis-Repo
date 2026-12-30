@@ -81,7 +81,7 @@ function media(p: Photo, mode: "cover" | "full" = "cover") {
     return mode === "full"
       ? `<video src="${src}" controls muted loop playsinline aria-label="${alt}"></video>`
       : `<video src="${src}#t=0.1" muted playsinline preload="metadata" aria-label="${alt}"></video>`;
-  return `<img src="${src}" alt="${alt}" decoding="async" />`;
+  return `<img src="${src}"${p.whole && p.image === "inkroads-map" ? ' class="map"' : ""} alt="${alt}" decoding="async" />`;
 }
 
 const linkOrPlaceholder = (url: string, label: string, cls = "") =>
