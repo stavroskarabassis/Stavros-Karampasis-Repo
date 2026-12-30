@@ -30,7 +30,7 @@ export const contact = [
 ];
 
 export const keyNumbers = [
-  { value: "250 ms", text: "Design target: how fast the prosthetic eye catches up to the real one once the gaze settles.", project: "prosthetic-eye" },
+  { value: "250 ms", tag: "target", text: "Design target: how fast the prosthetic eye catches up to the real one once the gaze settles.", project: "prosthetic-eye" },
   { value: "31", text: "Papers Inkroads published in its first month, from drafts people were sitting on.", project: "inkroads" },
   { value: "🥉", text: "World bronze at CupExS, gear ratio chosen on the strip instead of on paper.", project: "cupexs" },
 ];

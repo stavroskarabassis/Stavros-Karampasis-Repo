@@ -138,7 +138,7 @@ const tile = (p: Project) => `<a class="tile" href="#work/${p.id}" data-key="${p
 
 function workHtml() {
   const stats = `<div class="stats">${keyNumbers.map((k) =>
-    `<a href="#work/${k.project}" data-key="stat-${k.project}"><b>${k.value === "🥉" ? '<span role="img" aria-label="Bronze">🥉</span>' : esc(k.value)}</b><span>${esc(k.text)}</span></a>`).join("")}</div>`;
+    `<a href="#work/${k.project}" data-key="stat-${k.project}"><b>${k.value === "🥉" ? '<span role="img" aria-label="Bronze">🥉</span>' : esc(k.value)}${k.tag ? ` <small>${esc(k.tag)}</small>` : ""}</b><span>${esc(k.text)}</span></a>`).join("")}</div>`;
   const tiles = `<div class="tiles">${flagship.map(tile).join("")}</div>`;
   const thumbs = `<div class="grid">${gallery.map((g, i) =>
     `<button type="button" class="thumb" data-lightbox="gallery" data-index="${i}" data-key="gallery-${i}" aria-label="Open photo ${i + 1} of ${gallery.length}: ${esc(g.title ?? "")}">${media(g)}</button>`).join("")}</div>`;
